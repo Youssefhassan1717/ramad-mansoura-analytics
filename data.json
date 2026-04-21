@@ -1,0 +1,1088 @@
+{
+  "generated_at": "2026-04-21T22:10:38Z",
+  "source": "booking_system_bookings + booking_system_patients_records",
+  "kpis": {
+    "total_bookings": 5959,
+    "total_patients": 4067,
+    "total_services": 24,
+    "completion_rate_pct": 82.6,
+    "no_show_rate_pct": 15.1,
+    "avg_booking_duration_sec": 182.5,
+    "date_range": {
+      "first_appointment": "2025-10-16",
+      "last_appointment": "2026-06-30"
+    }
+  },
+  "by_month": [
+    [
+      "2025-10",
+      506
+    ],
+    [
+      "2025-11",
+      1018
+    ],
+    [
+      "2025-12",
+      1049
+    ],
+    [
+      "2026-01",
+      962
+    ],
+    [
+      "2026-02",
+      947
+    ],
+    [
+      "2026-03",
+      637
+    ],
+    [
+      "2026-04",
+      764
+    ],
+    [
+      "2026-05",
+      75
+    ],
+    [
+      "2026-06",
+      1
+    ]
+  ],
+  "by_created_month": [
+    [
+      "2025-10",
+      710
+    ],
+    [
+      "2025-11",
+      1057
+    ],
+    [
+      "2025-12",
+      1026
+    ],
+    [
+      "2026-01",
+      907
+    ],
+    [
+      "2026-02",
+      946
+    ],
+    [
+      "2026-03",
+      590
+    ],
+    [
+      "2026-04",
+      723
+    ]
+  ],
+  "by_status": [
+    [
+      "Completed",
+      4368
+    ],
+    [
+      "No-Show",
+      799
+    ],
+    [
+      "Booked",
+      672
+    ],
+    [
+      "Cancelled",
+      120
+    ]
+  ],
+  "by_channel": [
+    [
+      "dashboard",
+      3204
+    ],
+    [
+      "mobile",
+      2396
+    ],
+    [
+      "web",
+      359
+    ]
+  ],
+  "by_language": [
+    [
+      "unknown",
+      3204
+    ],
+    [
+      "ar",
+      2753
+    ],
+    [
+      "en",
+      2
+    ]
+  ],
+  "by_referral": [
+    [
+      "unknown",
+      3204
+    ],
+    [
+      "direct",
+      1827
+    ],
+    [
+      "google",
+      743
+    ],
+    [
+      "facebook",
+      123
+    ],
+    [
+      "com.google.android.googlequicksearchbox",
+      45
+    ],
+    [
+      "chatgpt.com",
+      6
+    ],
+    [
+      "search.yahoo.com",
+      6
+    ],
+    [
+      "www.bing.com",
+      3
+    ],
+    [
+      "search-dra.dt.dbankcloud.com",
+      1
+    ],
+    [
+      "www.ramadmansourabooking.com",
+      1
+    ]
+  ],
+  "by_fees": [
+    [
+      "Paid",
+      2148
+    ],
+    [
+      "unknown",
+      1566
+    ],
+    [
+      "Free",
+      1001
+    ],
+    [
+      "Insurance",
+      638
+    ],
+    [
+      "PTES",
+      562
+    ],
+    [
+      "Discounted",
+      44
+    ]
+  ],
+  "by_gender": [
+    [
+      "Male",
+      3150
+    ],
+    [
+      "Female",
+      2809
+    ]
+  ],
+  "by_service": [
+    [
+      "Ultrasound B-Scan - Right Eye",
+      1222
+    ],
+    [
+      "OCT - Both Eyes (Vision Center)",
+      857
+    ],
+    [
+      "Ultrasound B-Scan - Left Eye",
+      811
+    ],
+    [
+      "OCT - Right Eye (Vision Center)",
+      633
+    ],
+    [
+      "Fundus Exam (No Dye) - Both Eyes",
+      415
+    ],
+    [
+      "Electroretinogram (ERG) + Visual Evoked Potential (VEP)",
+      363
+    ],
+    [
+      "OCT - Both Eyes (Optic Nerve)",
+      314
+    ],
+    [
+      "Ultrasound A-Scan - Left Eye",
+      293
+    ],
+    [
+      "Ultrasound A-Scan - Right Eye",
+      288
+    ],
+    [
+      "OCT - Left Eye (Vision Center)",
+      217
+    ],
+    [
+      "Ultrasound UBM - Right Eye",
+      145
+    ],
+    [
+      "Ultrasound UBM - Left Eye",
+      122
+    ],
+    [
+      "Fundus Exam (No Dye) - Right Eye",
+      67
+    ],
+    [
+      "Fundus Exam (No Dye) - Left Eye",
+      59
+    ],
+    [
+      "OCT - Right Eye (Optic Nerve)",
+      48
+    ],
+    [
+      "OCT - Left Eye (Optic Nerve)",
+      38
+    ],
+    [
+      "Retina Clinic",
+      20
+    ],
+    [
+      "التقارير الطبية - Medical Reports",
+      15
+    ],
+    [
+      "Dry Eye Clinic",
+      12
+    ],
+    [
+      "Cornea Clinic",
+      8
+    ],
+    [
+      "Neuro-Ophthalmology Clinic",
+      6
+    ],
+    [
+      "Strabismus Clinic",
+      3
+    ],
+    [
+      "ROP Clinic",
+      2
+    ],
+    [
+      "تصوير قاع العين بصبغة الفلوروسين - Fundus Fluorescein Angiography (FFA)",
+      1
+    ]
+  ],
+  "by_governorate": [
+    [
+      "الدقهلية",
+      5313
+    ],
+    [
+      "الغربية",
+      176
+    ],
+    [
+      "الشرقية",
+      106
+    ],
+    [
+      "كفر الشيخ",
+      98
+    ],
+    [
+      "غير محدد",
+      76
+    ],
+    [
+      "دمياط",
+      73
+    ],
+    [
+      "بورسعيد",
+      32
+    ],
+    [
+      "القاهرة",
+      21
+    ],
+    [
+      "الجيزة",
+      10
+    ],
+    [
+      "القليوبية",
+      8
+    ],
+    [
+      "شمال سيناء",
+      8
+    ],
+    [
+      "البحيرة",
+      6
+    ],
+    [
+      "جنوب سيناء",
+      5
+    ],
+    [
+      "الوادي الجديد",
+      5
+    ],
+    [
+      "سوهاج",
+      4
+    ],
+    [
+      "السويس",
+      3
+    ],
+    [
+      "المنوفية",
+      3
+    ],
+    [
+      "أسيوط",
+      2
+    ],
+    [
+      "قنا",
+      2
+    ],
+    [
+      "الإسماعيلية",
+      2
+    ],
+    [
+      "البحر الأحمر",
+      2
+    ],
+    [
+      "أسوان",
+      1
+    ],
+    [
+      "مطروح",
+      1
+    ],
+    [
+      "الإسكندرية",
+      1
+    ],
+    [
+      "بني سويف",
+      1
+    ]
+  ],
+  "by_dakahlia_markaz": [
+    [
+      "مركز المنصورة",
+      1565
+    ],
+    [
+      "مركز السنبلاوين",
+      561
+    ],
+    [
+      "مركز طلخا",
+      515
+    ],
+    [
+      "مركز دكرنس",
+      427
+    ],
+    [
+      "مركز أجا",
+      310
+    ],
+    [
+      "مركز بلقاس",
+      279
+    ],
+    [
+      "مركز نبروه",
+      252
+    ],
+    [
+      "مركز شربين",
+      229
+    ],
+    [
+      "مركز ميت غمر",
+      201
+    ],
+    [
+      "الدقهلية — غير محدد",
+      192
+    ],
+    [
+      "مركز منية النصر",
+      152
+    ],
+    [
+      "مركز تمي الأمديد",
+      139
+    ],
+    [
+      "مركز بني عبيد",
+      134
+    ],
+    [
+      "مركز محلة دمنة",
+      92
+    ],
+    [
+      "مركز الجمالية",
+      83
+    ],
+    [
+      "مركز المنزلة",
+      83
+    ],
+    [
+      "مركز ميت سلسيل",
+      57
+    ],
+    [
+      "مركز المطرية",
+      42
+    ]
+  ],
+  "by_day_of_week": [
+    [
+      "السبت",
+      930
+    ],
+    [
+      "الأحد",
+      1109
+    ],
+    [
+      "الاثنين",
+      1092
+    ],
+    [
+      "الثلاثاء",
+      1043
+    ],
+    [
+      "الأربعاء",
+      965
+    ],
+    [
+      "الخميس",
+      820
+    ],
+    [
+      "الجمعة",
+      0
+    ]
+  ],
+  "by_hour_created": [
+    [
+      0,
+      91
+    ],
+    [
+      1,
+      74
+    ],
+    [
+      2,
+      64
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      67
+    ],
+    [
+      9,
+      517
+    ],
+    [
+      10,
+      1073
+    ],
+    [
+      11,
+      1165
+    ],
+    [
+      12,
+      849
+    ],
+    [
+      13,
+      447
+    ],
+    [
+      14,
+      124
+    ],
+    [
+      15,
+      101
+    ],
+    [
+      16,
+      163
+    ],
+    [
+      17,
+      150
+    ],
+    [
+      18,
+      184
+    ],
+    [
+      19,
+      250
+    ],
+    [
+      20,
+      136
+    ],
+    [
+      21,
+      160
+    ],
+    [
+      22,
+      106
+    ],
+    [
+      23,
+      179
+    ]
+  ],
+  "by_age_bucket": [
+    [
+      "0-9",
+      189
+    ],
+    [
+      "10-19",
+      291
+    ],
+    [
+      "20-29",
+      389
+    ],
+    [
+      "30-39",
+      415
+    ],
+    [
+      "40-49",
+      632
+    ],
+    [
+      "50-59",
+      1263
+    ],
+    [
+      "60-69",
+      1842
+    ],
+    [
+      "70+",
+      938
+    ]
+  ],
+  "heatmap_service_month": {
+    "services": [
+      "Ultrasound B-Scan - Right Eye",
+      "OCT - Both Eyes (Vision Center)",
+      "Ultrasound B-Scan - Left Eye",
+      "OCT - Right Eye (Vision Center)",
+      "Fundus Exam (No Dye) - Both Eyes",
+      "Electroretinogram (ERG) + Visual Evoked Potential (VEP)",
+      "OCT - Both Eyes (Optic Nerve)",
+      "Ultrasound A-Scan - Left Eye",
+      "Ultrasound A-Scan - Right Eye",
+      "OCT - Left Eye (Vision Center)"
+    ],
+    "months": [
+      "2025-10",
+      "2025-11",
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06"
+    ],
+    "matrix": [
+      [
+        113,
+        206,
+        200,
+        195,
+        204,
+        101,
+        202,
+        1,
+        0
+      ],
+      [
+        52,
+        134,
+        162,
+        134,
+        117,
+        118,
+        125,
+        15,
+        0
+      ],
+      [
+        87,
+        194,
+        160,
+        121,
+        160,
+        65,
+        24,
+        0,
+        0
+      ],
+      [
+        65,
+        138,
+        89,
+        99,
+        105,
+        68,
+        67,
+        2,
+        0
+      ],
+      [
+        38,
+        37,
+        67,
+        79,
+        64,
+        62,
+        58,
+        10,
+        0
+      ],
+      [
+        29,
+        66,
+        65,
+        50,
+        49,
+        45,
+        58,
+        1,
+        0
+      ],
+      [
+        22,
+        30,
+        52,
+        56,
+        55,
+        38,
+        53,
+        8,
+        0
+      ],
+      [
+        34,
+        62,
+        64,
+        64,
+        37,
+        18,
+        14,
+        0,
+        0
+      ],
+      [
+        28,
+        72,
+        71,
+        47,
+        30,
+        25,
+        15,
+        0,
+        0
+      ],
+      [
+        10,
+        19,
+        50,
+        39,
+        44,
+        24,
+        25,
+        6,
+        0
+      ]
+    ]
+  },
+  "no_show_by_governorate": [
+    {
+      "governorate": "القاهرة",
+      "total": 21,
+      "no_show": 9,
+      "no_show_pct": 42.9,
+      "completion_pct": 47.6
+    },
+    {
+      "governorate": "الشرقية",
+      "total": 106,
+      "no_show": 28,
+      "no_show_pct": 26.4,
+      "completion_pct": 63.2
+    },
+    {
+      "governorate": "الغربية",
+      "total": 176,
+      "no_show": 40,
+      "no_show_pct": 22.7,
+      "completion_pct": 56.8
+    },
+    {
+      "governorate": "بورسعيد",
+      "total": 32,
+      "no_show": 6,
+      "no_show_pct": 18.8,
+      "completion_pct": 75.0
+    },
+    {
+      "governorate": "غير محدد",
+      "total": 76,
+      "no_show": 11,
+      "no_show_pct": 14.5,
+      "completion_pct": 65.8
+    },
+    {
+      "governorate": "الدقهلية",
+      "total": 5313,
+      "no_show": 676,
+      "no_show_pct": 12.7,
+      "completion_pct": 74.6
+    },
+    {
+      "governorate": "دمياط",
+      "total": 73,
+      "no_show": 9,
+      "no_show_pct": 12.3,
+      "completion_pct": 65.8
+    },
+    {
+      "governorate": "كفر الشيخ",
+      "total": 98,
+      "no_show": 12,
+      "no_show_pct": 12.2,
+      "completion_pct": 72.4
+    }
+  ],
+  "no_show_by_markaz": [
+    {
+      "markaz": "الدقهلية — غير محدد",
+      "total": 192,
+      "no_show": 46,
+      "no_show_pct": 24.0,
+      "completion_pct": 66.7
+    },
+    {
+      "markaz": "مركز أجا",
+      "total": 310,
+      "no_show": 51,
+      "no_show_pct": 16.5,
+      "completion_pct": 71.9
+    },
+    {
+      "markaz": "مركز منية النصر",
+      "total": 152,
+      "no_show": 22,
+      "no_show_pct": 14.5,
+      "completion_pct": 73.7
+    },
+    {
+      "markaz": "مركز المطرية",
+      "total": 42,
+      "no_show": 6,
+      "no_show_pct": 14.3,
+      "completion_pct": 81.0
+    },
+    {
+      "markaz": "مركز طلخا",
+      "total": 515,
+      "no_show": 73,
+      "no_show_pct": 14.2,
+      "completion_pct": 71.7
+    },
+    {
+      "markaz": "مركز ميت سلسيل",
+      "total": 57,
+      "no_show": 8,
+      "no_show_pct": 14.0,
+      "completion_pct": 61.4
+    },
+    {
+      "markaz": "مركز تمي الأمديد",
+      "total": 139,
+      "no_show": 19,
+      "no_show_pct": 13.7,
+      "completion_pct": 70.5
+    },
+    {
+      "markaz": "مركز شربين",
+      "total": 229,
+      "no_show": 31,
+      "no_show_pct": 13.5,
+      "completion_pct": 76.9
+    },
+    {
+      "markaz": "مركز السنبلاوين",
+      "total": 561,
+      "no_show": 74,
+      "no_show_pct": 13.2,
+      "completion_pct": 75.2
+    },
+    {
+      "markaz": "مركز نبروه",
+      "total": 252,
+      "no_show": 33,
+      "no_show_pct": 13.1,
+      "completion_pct": 75.0
+    },
+    {
+      "markaz": "مركز ميت غمر",
+      "total": 201,
+      "no_show": 26,
+      "no_show_pct": 12.9,
+      "completion_pct": 72.1
+    },
+    {
+      "markaz": "مركز دكرنس",
+      "total": 427,
+      "no_show": 49,
+      "no_show_pct": 11.5,
+      "completion_pct": 78.2
+    },
+    {
+      "markaz": "مركز المنصورة",
+      "total": 1565,
+      "no_show": 178,
+      "no_show_pct": 11.4,
+      "completion_pct": 75.4
+    },
+    {
+      "markaz": "مركز محلة دمنة",
+      "total": 92,
+      "no_show": 10,
+      "no_show_pct": 10.9,
+      "completion_pct": 72.8
+    },
+    {
+      "markaz": "مركز بلقاس",
+      "total": 279,
+      "no_show": 30,
+      "no_show_pct": 10.8,
+      "completion_pct": 78.1
+    },
+    {
+      "markaz": "مركز بني عبيد",
+      "total": 134,
+      "no_show": 10,
+      "no_show_pct": 7.5,
+      "completion_pct": 82.8
+    },
+    {
+      "markaz": "مركز المنزلة",
+      "total": 83,
+      "no_show": 6,
+      "no_show_pct": 7.2,
+      "completion_pct": 68.7
+    },
+    {
+      "markaz": "مركز الجمالية",
+      "total": 83,
+      "no_show": 4,
+      "no_show_pct": 4.8,
+      "completion_pct": 77.1
+    }
+  ],
+  "no_show_by_service": [
+    {
+      "service": "Fundus Exam (No Dye) - Right Eye",
+      "total": 67,
+      "no_show": 34,
+      "no_show_pct": 50.7,
+      "completion_pct": 20.9
+    },
+    {
+      "service": "Fundus Exam (No Dye) - Left Eye",
+      "total": 59,
+      "no_show": 27,
+      "no_show_pct": 45.8,
+      "completion_pct": 10.2
+    },
+    {
+      "service": "Fundus Exam (No Dye) - Both Eyes",
+      "total": 415,
+      "no_show": 181,
+      "no_show_pct": 43.6,
+      "completion_pct": 21.9
+    },
+    {
+      "service": "Electroretinogram (ERG) + Visual Evoked Potential (VEP)",
+      "total": 363,
+      "no_show": 87,
+      "no_show_pct": 24.0,
+      "completion_pct": 57.9
+    },
+    {
+      "service": "OCT - Both Eyes (Optic Nerve)",
+      "total": 314,
+      "no_show": 73,
+      "no_show_pct": 23.2,
+      "completion_pct": 62.1
+    },
+    {
+      "service": "OCT - Right Eye (Optic Nerve)",
+      "total": 48,
+      "no_show": 11,
+      "no_show_pct": 22.9,
+      "completion_pct": 66.7
+    },
+    {
+      "service": "OCT - Left Eye (Vision Center)",
+      "total": 217,
+      "no_show": 45,
+      "no_show_pct": 20.7,
+      "completion_pct": 65.9
+    },
+    {
+      "service": "OCT - Both Eyes (Vision Center)",
+      "total": 857,
+      "no_show": 172,
+      "no_show_pct": 20.1,
+      "completion_pct": 64.1
+    },
+    {
+      "service": "OCT - Left Eye (Optic Nerve)",
+      "total": 38,
+      "no_show": 7,
+      "no_show_pct": 18.4,
+      "completion_pct": 71.1
+    },
+    {
+      "service": "OCT - Right Eye (Vision Center)",
+      "total": 633,
+      "no_show": 87,
+      "no_show_pct": 13.7,
+      "completion_pct": 79.3
+    },
+    {
+      "service": "Ultrasound UBM - Right Eye",
+      "total": 145,
+      "no_show": 19,
+      "no_show_pct": 13.1,
+      "completion_pct": 55.9
+    },
+    {
+      "service": "Ultrasound UBM - Left Eye",
+      "total": 122,
+      "no_show": 14,
+      "no_show_pct": 11.5,
+      "completion_pct": 63.1
+    },
+    {
+      "service": "Ultrasound B-Scan - Left Eye",
+      "total": 811,
+      "no_show": 15,
+      "no_show_pct": 1.8,
+      "completion_pct": 94.3
+    },
+    {
+      "service": "Ultrasound A-Scan - Left Eye",
+      "total": 293,
+      "no_show": 5,
+      "no_show_pct": 1.7,
+      "completion_pct": 94.5
+    },
+    {
+      "service": "Ultrasound B-Scan - Right Eye",
+      "total": 1222,
+      "no_show": 20,
+      "no_show_pct": 1.6,
+      "completion_pct": 91.7
+    },
+    {
+      "service": "Ultrasound A-Scan - Right Eye",
+      "total": 288,
+      "no_show": 2,
+      "no_show_pct": 0.7,
+      "completion_pct": 96.9
+    },
+    {
+      "service": "Retina Clinic",
+      "total": 20,
+      "no_show": 0,
+      "no_show_pct": 0.0,
+      "completion_pct": 0.0
+    }
+  ]
+}

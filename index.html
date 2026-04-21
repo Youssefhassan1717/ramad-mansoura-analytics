@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ramad Mansoura — Bookings Analytics · تحليلات الحجوزات</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<!-- Arabic + Latin fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-2: #0f1530;
+    --card: rgba(255,255,255,0.04);
+    --card-brd: rgba(255,255,255,0.08);
+    --text: #e7ecf5;
+    --muted: #9aa4bf;
+    --accent: #22d3ee;
+    --accent-2: #34d399;
+    --accent-3: #f472b6;
+    --accent-4: #facc15;
+  }
+  html, body { background: var(--bg); color: var(--text); }
+  body {
+    font-family: "Cairo", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,.15), transparent 60%),
+      radial-gradient(1000px 500px at 110% 10%, rgba(52,211,153,.12), transparent 60%),
+      radial-gradient(900px 500px at 50% 120%, rgba(244,114,182,.10), transparent 60%),
+      linear-gradient(180deg, #0b1020 0%, #0b1020 100%);
+    min-height: 100vh;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-brd);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+  }
+  .kpi {
+    background: linear-gradient(135deg, rgba(34,211,238,.10), rgba(52,211,153,.08));
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .grad-title {
+    background: linear-gradient(90deg, #22d3ee, #34d399 60%, #a78bfa);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .chip {
+    font-size: 12px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,.06); color: var(--muted);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .muted { color: var(--muted); }
+  .heatcell { transition: transform .15s ease; }
+  .heatcell:hover { transform: scale(1.08); }
+  .tbl th { color: var(--muted); font-weight: 600; text-align: start; }
+  .tbl td, .tbl th { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
+  .bar > span { display: block; height: 100%;
+    background: linear-gradient(90deg, #22d3ee, #34d399); }
+  /* scrollbar */
+  ::-webkit-scrollbar { height: 10px; width: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 99px; }
+
+  /* ──────── Mobile polish ──────── */
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    /* Tighten page padding */
+    .max-w-7xl { padding-left: 12px !important; padding-right: 12px !important; }
+    /* Cards: less padding, softer radius */
+    .card { padding: 14px !important; border-radius: 14px !important; }
+    .kpi { padding: 12px !important; }
+    /* KPI numbers don't overflow tiny screens */
+    .kpi .text-2xl { font-size: 18px !important; line-height: 1.2 !important; }
+    .kpi .text-xs { font-size: 10px !important; }
+    /* Chart titles smaller */
+    h2.text-lg { font-size: 15px !important; line-height: 1.4 !important; }
+    /* Chart containers keep a sensible height */
+    canvas { max-height: 280px !important; }
+    /* Heatmap horizontal scroll feel natural */
+    #heatmap { font-size: 10px; }
+    /* Tables: smaller padding so they fit */
+    .tbl td, .tbl th { padding: 6px 6px !important; font-size: 12px !important; }
+    /* Chip (date range) wraps nicely */
+    .chip { font-size: 10px; }
+  }
+
+  /* ──────── Print / PDF polish ──────── */
+  @media print {
+    @page {
+      size: A4;
+      margin: 14mm 12mm;
+      /* Remove browser headers/footers (works in Chrome with "More settings" unchecked) */
+    }
+
+    html, body {
+      background: #fff !important;
+      color: #0b1020 !important;
+      font-size: 10.5pt;
+    }
+    body {
+      background-image: none !important;
+    }
+
+    /* Force colors to print (Chromium) */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .no-print { display: none !important; }
+
+    /* Reset containers so nothing clips */
+    header, section, footer {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 0 6mm 0 !important;
+    }
+
+    /* Header: keep logo + title together */
+    header { page-break-after: avoid; margin-top: 0 !important; }
+    header h1 { font-size: 18pt !important; }
+
+    /* Cards: clean look, never split */
+    .card, .kpi {
+      background: #fff !important;
+      border: 1px solid #d1d5db !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      margin-bottom: 5mm !important;
+      padding: 5mm !important;
+    }
+
+    /* Titles */
+    .grad-title {
+      background: none !important;
+      -webkit-text-fill-color: #0b1020 !important;
+      color: #0b1020 !important;
+    }
+    h1, h2, h3 { color: #0b1020 !important; }
+    h2 { font-size: 12pt !important; margin-bottom: 2mm !important; }
+    .muted { color: #4b5563 !important; }
+
+    /* KPI numbers */
+    .text-rose-300 { color: #be123c !important; }
+    .text-emerald-300 { color: #047857 !important; }
+
+    /* Grid layout: collapse multi-column into single, predictable column */
+    section.grid,
+    section[class*="grid"] {
+      display: block !important;
+    }
+    section.grid > *,
+    section[class*="grid"] > * {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-bottom: 4mm !important;
+    }
+
+    /* CRITICAL: let Chart.js redraw at proper size for print.
+       Chart.js needs the canvas to have room (height, responsive true)
+       so we set a fixed height via the wrapper and unset the inline
+       canvas attributes via CSS. */
+    canvas {
+      max-width: 100% !important;
+      height: 70mm !important;
+      max-height: 70mm !important;
+    }
+
+    /* Chip visibility */
+    .chip {
+      background: #f3f4f6 !important;
+      color: #0b1020 !important;
+      border-color: #d1d5db !important;
+    }
+
+    /* Tables / heatmap */
+    table {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      width: 100% !important;
+      border-collapse: collapse;
+    }
+    .tbl td, .tbl th { border-color: #e5e7eb !important; color: #0b1020 !important; }
+    .heatcell { color: #0b1020 !important; }
+    .bar { background: #e5e7eb !important; }
+    .bar > span { background: #0ea5e9 !important; }
+
+    /* Section page behaviour */
+    section { page-break-inside: avoid; }
+
+    /* Logo */
+    header img { max-width: 60px !important; max-height: 60px !important; height: auto !important; }
+
+    /* Links */
+    a { color: #0b1020 !important; text-decoration: none !important; }
+
+    /* Hide scrollbars / overflow helpers that look weird on paper */
+    .overflow-x-auto { overflow: visible !important; }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ───── Header ───── -->
+<header class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-6">
+  <div class="flex flex-col items-center text-center gap-4">
+    <img src="logo.webp" alt="مستشفى رمد المنصورة"
+         class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-1 shadow-lg shrink-0" />
+    <div>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold grad-title leading-tight">
+        تحليلات نظام حجوزات مستشفى رمد المنصورة
+        <span class="block text-base sm:text-lg md:text-xl font-semibold muted mt-2" dir="ltr">
+          Ramad Mansoura — Booking System Analytics
+        </span>
+      </h1>
+      <p class="muted mt-4 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+        لقطة شاملة لبيانات الحجوزات والمرضى والخدمات من قاعدة البيانات الحية،
+        تغطي التوزيع الجغرافي، الخدمات الأكثر طلباً، معدلات الحضور والإلغاء،
+        وقنوات الحجز ومصادر الإحالة.
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- ───── KPIs ───── -->
+<section class="max-w-7xl mx-auto px-5 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+  <div class="kpi p-4 rounded-2xl"><div class="muted text-xs">إجمالي الحجوزات</div><div class="text-2xl font-extrabold" id="kpi-bookings">—</div><div class="muted text-xs" dir="ltr">Total bookings</div></div>
+  <div class="kpi p-4 rounded-2xl"><div class="muted text-xs">عدد المرضى</div><div class="text-2xl font-extrabold" id="kpi-patients">—</div><div class="muted text-xs" dir="ltr">Unique patients</div></div>
+  <div class="kpi p-4 rounded-2xl"><div class="muted text-xs">عدد الخدمات</div><div class="text-2xl font-extrabold" id="kpi-services">—</div><div class="muted text-xs" dir="ltr">Services offered</div></div>
+  <div class="kpi p-4 rounded-2xl"><div class="muted text-xs">نسبة إتمام الزيارة</div><div class="text-2xl font-extrabold text-emerald-300" id="kpi-completion">—</div><div class="muted text-xs" dir="ltr">Completion rate</div></div>
+  <div class="kpi p-4 rounded-2xl"><div class="muted text-xs">نسبة الغياب عن الموعد</div><div class="text-2xl font-extrabold text-rose-300" id="kpi-noshow">—</div><div class="muted text-xs">لم يحضروا</div></div>
+  <div class="kpi p-4 rounded-2xl"><div class="muted text-xs">متوسط زمن الحجز</div><div class="text-2xl font-extrabold" id="kpi-dur">—</div><div class="muted text-xs" dir="ltr">Avg booking seconds</div></div>
+</section>
+
+<!-- ───── Monthly trend + Services ───── -->
+<section class="max-w-7xl mx-auto px-5 mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+  <div class="card p-5 lg:col-span-2">
+    <div class="flex items-center justify-between mb-1">
+      <h2 class="font-bold text-lg">عدد الحجوزات في كل شهر</h2>
+      <span class="chip" id="range-chip" dir="ltr">—</span>
+    </div>
+    <p class="muted text-sm mb-2">كل عمود يمثل عدد المواعيد المحجوزة في ذلك الشهر (حسب تاريخ الموعد نفسه، ليس تاريخ إدخاله).</p>
+    <p class="text-sm mb-3" id="month-summary">—</p>
+    <canvas id="chart-month" height="120"></canvas>
+  </div>
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-1">مصدر إدخال الحجز</h2>
+    <p class="muted text-sm mb-3">من أين تم إنشاء الحجز: بواسطة موظف الاستقبال من لوحة التحكم، أو بواسطة المريض نفسه من موقع الحجز (سواء فتحه من الموبايل أو من جهاز الكمبيوتر).</p>
+    <canvas id="chart-channel" height="180"></canvas>
+  </div>
+</section>
+
+<!-- ───── Governorates + Status ───── -->
+<section class="max-w-7xl mx-auto px-5 mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
+  <div class="card p-5 lg:col-span-2">
+    <h2 class="font-bold text-lg mb-3">المحافظات · <span class="muted font-normal" dir="ltr">Bookings by governorate</span></h2>
+    <canvas id="chart-gov" height="150"></canvas>
+  </div>
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-1">ماذا حدث للحجز؟</h2>
+    <p class="muted text-sm mb-3">توزيع الحجوزات حسب نتيجتها النهائية: هل حضر المريض؟ لم يحضر؟ تم الإلغاء؟ أم ما زال الموعد قادمًا؟</p>
+    <canvas id="chart-status" height="180"></canvas>
+  </div>
+</section>
+
+<!-- ───── Dakahlia Markaz breakdown ───── -->
+<section class="max-w-7xl mx-auto px-5 mt-4">
+  <div class="card p-5">
+    <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+      <h2 class="font-bold text-lg">
+        مراكز الدقهلية · <span class="muted font-normal" dir="ltr">Dakahlia breakdown by markaz</span>
+      </h2>
+      <span class="chip" id="markaz-total">—</span>
+    </div>
+    <p class="muted text-sm mb-3">
+      ٨٩٪ من الحجوزات تأتي من محافظة الدقهلية. هذا الرسم يُفصِّل المركز الذي ينتمي إليه كل حجز داخل الدقهلية.
+    </p>
+    <canvas id="chart-markaz" height="220"></canvas>
+  </div>
+</section>
+
+<!-- ───── Top services + Fees ───── -->
+<section class="max-w-7xl mx-auto px-5 mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
+  <div class="card p-5 lg:col-span-2">
+    <h2 class="font-bold text-lg mb-3">أكثر الخدمات طلباً · <span class="muted font-normal" dir="ltr">Top services</span></h2>
+    <canvas id="chart-services" height="230"></canvas>
+  </div>
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-1">طريقة السداد</h2>
+    <p class="muted text-sm mb-2">توزيع الحجوزات حسب نوع الدفع: مدفوع، مجاني، تأمين، وغيره.</p>
+    <p class="text-sm mb-3" id="fees-warn"></p>
+    <canvas id="chart-fees" height="200"></canvas>
+  </div>
+</section>
+
+<!-- ───── Heatmap: service × month ───── -->
+<section class="max-w-7xl mx-auto px-5 mt-4">
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-3">أعلى ١٠ خدمات عبر الشهور · <span class="muted font-normal" dir="ltr">Top-10 services × month heatmap</span></h2>
+    <div class="overflow-x-auto"><div id="heatmap"></div></div>
+  </div>
+</section>
+
+<!-- ───── Day of week + Hour ───── -->
+<section class="max-w-7xl mx-auto px-5 mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-1">أكثر أيام الأسبوع ازدحاماً</h2>
+    <p class="muted text-sm mb-3">عدد الحجوزات في كل يوم من أيام الأسبوع، يساعد على معرفة اليوم الأعلى ضغطاً لتوزيع الدكاترة والموظفين.</p>
+    <canvas id="chart-dow" height="180"></canvas>
+  </div>
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-1">في أي ساعة يتم إدخال الحجوزات؟</h2>
+    <p class="muted text-sm mb-3">يوضح ساعة اليوم التي يُنشأ فيها الحجز عادةً (ساعة العمل لا ساعة الموعد)، مفيد لمعرفة أوقات ذروة الاستقبال.</p>
+    <canvas id="chart-hour" height="180"></canvas>
+  </div>
+</section>
+
+<!-- ───── Gender + Age + Referrals ───── -->
+<section class="max-w-7xl mx-auto px-5 mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-3">النوع · <span class="muted font-normal" dir="ltr">Gender</span></h2>
+    <canvas id="chart-gender" height="180"></canvas>
+  </div>
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-3">الفئات العمرية · <span class="muted font-normal" dir="ltr">Age buckets</span></h2>
+    <canvas id="chart-age" height="180"></canvas>
+  </div>
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-1">من أين وصل المريض لصفحة الحجز؟</h2>
+    <p class="muted text-sm mb-3">الموقع أو المنصّة التي استخدمها المريض للوصول لموقع الحجز (مثل غوجل، فيسبوك، إلخ). الحجوزات التي يُدخلها موظف الاستقبال لا يكون لها مصدر إحالة.</p>
+    <canvas id="chart-ref" height="180"></canvas>
+  </div>
+</section>
+
+<!-- ───── No-show leaderboards ───── -->
+<section class="max-w-7xl mx-auto px-5 mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-1">أعلى معدلات الغياب عن المواعيد — حسب المحافظة</h2>
+    <p class="muted text-sm mb-3">فقط المحافظات التي لها ٢٠ حجزًا على الأقل، لضمان أن النسبة تمثّل سلوكًا حقيقيًا لا صدفة.</p>
+    <table class="tbl w-full text-sm" id="tbl-gov-noshow"></table>
+  </div>
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-1">أعلى معدلات الغياب عن المواعيد — حسب الخدمة</h2>
+    <p class="muted text-sm mb-3">فقط الخدمات التي حملت ٢٠ حجزًا على الأقل، حتى تكون النسبة دالة إحصائيًا.</p>
+    <table class="tbl w-full text-sm" id="tbl-svc-noshow"></table>
+  </div>
+</section>
+
+<!-- ───── No-show by markaz ───── -->
+<section class="max-w-7xl mx-auto px-5 mt-4">
+  <div class="card p-5">
+    <h2 class="font-bold text-lg mb-1">الغياب عن المواعيد — حسب مركز الدقهلية</h2>
+    <p class="muted text-sm mb-3">فقط المراكز التي لها ٢٠ حجزًا على الأقل، لتكون المقارنة عادلة بين المراكز.</p>
+    <table class="tbl w-full text-sm" id="tbl-markaz-noshow"></table>
+  </div>
+</section>
+
+<!-- ───── Footer ───── -->
+<footer class="max-w-7xl mx-auto px-5 my-10 text-xs muted">
+  <div class="card p-5 leading-relaxed">
+    <p><strong>المصدر:</strong> جداول <code>booking_system_bookings</code> و <code>booking_system_patients_records</code> من قاعدة بيانات PostgreSQL الخاصة بالنظام.</p>
+    <p class="mt-2"><strong>الخصوصية:</strong> هذا التقرير يعرض بيانات مجمّعة فقط — لا يحتوي على أسماء، أرقام قومية، أو أرقام هواتف.</p>
+    <p class="mt-2"><strong>المحافظات:</strong> مستخرجة من حقل العنوان الحر بعد توحيد الأحرف العربية ومطابقة أسماء المحافظات والمدن الشائعة بالدقهلية. الحجوزات غير القابلة للتصنيف تظهر ضمن "غير محدد".</p>
+  </div>
+</footer>
+
+<!-- ───── Script ───── -->
+<script>
+const PALETTE = ['#22d3ee','#34d399','#a78bfa','#f472b6','#facc15','#fb7185','#60a5fa','#f59e0b','#10b981','#e879f9','#38bdf8','#f87171'];
+
+Chart.defaults.color = '#9aa4bf';
+Chart.defaults.font.family = 'Cairo, Inter, sans-serif';
+Chart.defaults.borderColor = 'rgba(255,255,255,.06)';
+
+const fmt = n => new Intl.NumberFormat('en-US').format(n);
+const pct = n => (n==null ? '—' : `${n}%`);
+
+async function main(){
+  const data = await fetch('data.json').then(r => r.json());
+
+  // ─ chips + kpis
+  const k = data.kpis;
+  document.getElementById('kpi-bookings').textContent  = fmt(k.total_bookings);
+  document.getElementById('kpi-patients').textContent  = fmt(k.total_patients);
+  document.getElementById('kpi-services').textContent  = fmt(k.total_services);
+  document.getElementById('kpi-completion').textContent = pct(k.completion_rate_pct);
+  document.getElementById('kpi-noshow').textContent     = pct(k.no_show_rate_pct);
+  document.getElementById('kpi-dur').textContent        = k.avg_booking_duration_sec ? `${k.avg_booking_duration_sec}s` : '—';
+  document.getElementById('range-chip').textContent =
+    `${k.date_range.first_appointment}  →  ${k.date_range.last_appointment}`;
+
+  // ─ Monthly bar chart (appointments per month)
+  const months = data.by_month.map(r => r[0]);
+  const appt   = data.by_month.map(r => r[1]);
+  // Find peak month
+  let peakIdx = 0;
+  for (let i = 1; i < appt.length; i++) if (appt[i] > appt[peakIdx]) peakIdx = i;
+  const totalAppt = appt.reduce((a,b)=>a+b,0);
+  const avgAppt   = appt.length ? Math.round(totalAppt / appt.length) : 0;
+  document.getElementById('month-summary').innerHTML =
+    `أعلى شهر: <b>${months[peakIdx] || '—'}</b> بعدد <b>${fmt(appt[peakIdx]||0)}</b> حجز · متوسط شهري: <b>${fmt(avgAppt)}</b> حجز`;
+  new Chart(document.getElementById('chart-month'), {
+    type: 'bar',
+    data: {
+      labels: months,
+      datasets: [{
+        label: 'عدد الحجوزات',
+        data: appt,
+        backgroundColor: months.map((_, i) => i === peakIdx ? '#f472b6' : 'rgba(34,211,238,.75)'),
+        borderColor: months.map((_, i) => i === peakIdx ? '#f472b6' : '#22d3ee'),
+        borderWidth: 1,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => `${fmt(ctx.parsed.y)} حجز` } }
+      },
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+  });
+
+  // ─ Channel donut
+  new Chart(document.getElementById('chart-channel'), {
+    type: 'doughnut',
+    data: {
+      labels: data.by_channel.map(r => ({
+        dashboard: 'موظف الاستقبال (لوحة التحكم)',
+        mobile:    'المريض — من الموقع عبر الموبايل',
+        web:       'المريض — من الموقع عبر الكمبيوتر',
+        unknown:   'غير محدد'
+      }[r[0]] || r[0])),
+      datasets:[{ data: data.by_channel.map(r => r[1]), backgroundColor: PALETTE, borderColor:'#0b1020' }]
+    },
+    options:{ plugins:{legend:{position:'bottom'}}, cutout:'60%' }
+  });
+
+  // ─ Governorates (top 12)
+  const govTop = data.by_governorate.slice(0, 12);
+  new Chart(document.getElementById('chart-gov'), {
+    type: 'bar',
+    data: {
+      labels: govTop.map(r => r[0]),
+      datasets:[{ label:'حجوزات', data: govTop.map(r => r[1]),
+                  backgroundColor: govTop.map((_,i)=>PALETTE[i%PALETTE.length]) }]
+    },
+    options:{ indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true}} }
+  });
+
+  // ─ Dakahlia markaz breakdown
+  const markaz = data.by_dakahlia_markaz || [];
+  const markazTotal = markaz.reduce((a,r)=>a+r[1], 0);
+  const mt = document.getElementById('markaz-total');
+  if (mt) mt.textContent = `${fmt(markazTotal)} حجز · ${markaz.length} مركز`;
+  new Chart(document.getElementById('chart-markaz'), {
+    type: 'bar',
+    data: {
+      labels: markaz.map(r => r[0]),
+      datasets:[{
+        label:'حجوزات',
+        data: markaz.map(r => r[1]),
+        backgroundColor: markaz.map((_,i)=>PALETTE[i%PALETTE.length])
+      }]
+    },
+    options: {
+      indexAxis:'y',
+      plugins:{
+        legend:{display:false},
+        tooltip:{ callbacks:{ label:(c)=> `${fmt(c.parsed.x)} (${(c.parsed.x*100/markazTotal).toFixed(1)}%)` } }
+      },
+      scales:{ x:{ beginAtZero:true } }
+    }
+  });
+
+  // ─ Status donut
+  const STATUS_AR = {
+    'Completed': 'حضر وتم الكشف',
+    'No-Show':   'لم يحضر',
+    'Booked':    'موعد قادم',
+    'Cancelled': 'ملغي',
+    'Canceled':  'ملغي'
+  };
+  new Chart(document.getElementById('chart-status'), {
+    type:'doughnut',
+    data:{ labels: data.by_status.map(r => STATUS_AR[r[0]] || r[0]),
+           datasets:[{ data:data.by_status.map(r=>r[1]),
+             backgroundColor:['#34d399','#f87171','#facc15','#9aa4bf','#a78bfa'], borderColor:'#0b1020' }]},
+    options:{ plugins:{
+        legend:{position:'bottom'},
+        tooltip:{ callbacks:{ label: ctx => `${ctx.label}: ${fmt(ctx.parsed)} حجز` } }
+      }, cutout:'60%' }
+  });
+
+  // ─ Top services (horizontal bar, top 12)
+  const svcTop = data.by_service.slice(0, 12);
+  new Chart(document.getElementById('chart-services'), {
+    type:'bar',
+    data:{ labels: svcTop.map(r=>r[0]),
+           datasets:[{ data: svcTop.map(r=>r[1]),
+             backgroundColor: svcTop.map((_,i)=>PALETTE[i%PALETTE.length]) }] },
+    options:{ indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true}} }
+  });
+
+  // ─ Fees (horizontal bar with Arabic labels)
+  const FEES_AR = {
+    'Paid':       'مدفوع',
+    'Free':       'مجاني',
+    'Insurance':  'تأمين صحي',
+    'PTES':       'PTES (نظام تعاقدي)',
+    'Discounted': 'بخصم',
+    'unknown':    'غير مسجّل'
+  };
+  const feesTotal = data.by_fees.reduce((s, r) => s + r[1], 0);
+  const unknownRow = data.by_fees.find(r => r[0] === 'unknown');
+  if (unknownRow && feesTotal > 0) {
+    const pct = Math.round(unknownRow[1] * 100 / feesTotal);
+    document.getElementById('fees-warn').innerHTML =
+      `<span style="color:#fbbf24">⚠️ ${pct}% من الحجوزات (${fmt(unknownRow[1])}) بدون تسجيل نوع السداد — يحتاج متابعة مع الاستقبال.</span>`;
+  }
+  new Chart(document.getElementById('chart-fees'), {
+    type:'bar',
+    data:{ labels: data.by_fees.map(r => FEES_AR[r[0]] || r[0]),
+           datasets:[{ data: data.by_fees.map(r=>r[1]),
+             backgroundColor: data.by_fees.map((r,i) => r[0]==='unknown' ? '#9aa4bf' : PALETTE[i % PALETTE.length]),
+             borderRadius: 6 }]},
+    options:{ indexAxis:'y',
+      plugins:{ legend:{display:false},
+        tooltip:{ callbacks:{ label: ctx => `${fmt(ctx.parsed.x)} حجز (${Math.round(ctx.parsed.x*100/feesTotal)}%)` } }
+      },
+      scales:{ x:{beginAtZero:true} }
+    }
+  });
+
+  // ─ DoW
+  new Chart(document.getElementById('chart-dow'), {
+    type:'bar',
+    data:{ labels:data.by_day_of_week.map(r=>r[0]),
+           datasets:[{ data:data.by_day_of_week.map(r=>r[1]), backgroundColor:'#22d3ee' }]},
+    options:{ plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+  });
+
+  // ─ Hour
+  const hours = Array.from({length:24},(_,h)=>h);
+  const hourMap = Object.fromEntries(data.by_hour_created);
+  new Chart(document.getElementById('chart-hour'), {
+    type:'bar',
+    data:{ labels: hours.map(h=>`${h}:00`),
+           datasets:[{ data: hours.map(h=>hourMap[h]||0), backgroundColor:'#a78bfa' }]},
+    options:{ plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+  });
+
+  // ─ Gender / Age / Ref
+  new Chart(document.getElementById('chart-gender'), {
+    type:'doughnut',
+    data:{ labels:data.by_gender.map(r=>r[0]),
+           datasets:[{ data:data.by_gender.map(r=>r[1]),
+             backgroundColor:['#60a5fa','#f472b6','#9aa4bf'], borderColor:'#0b1020' }]},
+    options:{ plugins:{legend:{position:'bottom'}}, cutout:'60%' }
+  });
+  new Chart(document.getElementById('chart-age'), {
+    type:'bar',
+    data:{ labels:data.by_age_bucket.map(r=>r[0]),
+           datasets:[{ data:data.by_age_bucket.map(r=>r[1]), backgroundColor:'#34d399' }]},
+    options:{ plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}} }
+  });
+  // ─ Referral sources (clean + translate + merge)
+  const REF_AR = {
+    'direct':   'مباشرة (رابط محفوظ)',
+    'google':   'جوجل (بحث)',
+    'facebook': 'فيسبوك',
+    'unknown':  'من الاستقبال (بدون مصدر)',
+    'yahoo':    'ياهو',
+    'bing':     'بنج',
+    'chatgpt':  'ChatGPT',
+    'internal': 'داخل الموقع نفسه',
+    'other':    'مصادر أخرى'
+  };
+  // Normalize + merge similar sources
+  const normalizeRef = (src) => {
+    if (!src) return 'unknown';
+    const s = src.toLowerCase();
+    if (s.includes('google')) return 'google';
+    if (s.includes('facebook') || s.includes('fb.')) return 'facebook';
+    if (s.includes('yahoo'))   return 'yahoo';
+    if (s.includes('bing'))    return 'bing';
+    if (s.includes('chatgpt') || s.includes('openai')) return 'chatgpt';
+    if (s.includes('ramadmansourabooking')) return 'internal';
+    if (s === 'direct') return 'direct';
+    if (s === 'unknown') return 'unknown';
+    return 'other';
+  };
+  const refMerged = {};
+  for (const [src, n] of data.by_referral) {
+    const key = normalizeRef(src);
+    refMerged[key] = (refMerged[key] || 0) + n;
+  }
+  const refRows = Object.entries(refMerged).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  new Chart(document.getElementById('chart-ref'), {
+    type:'bar',
+    data:{ labels: refRows.map(r => REF_AR[r[0]] || r[0]),
+           datasets:[{ data: refRows.map(r => r[1]),
+             backgroundColor: refRows.map((_,i) => PALETTE[i%PALETTE.length]),
+             borderRadius: 6 }]},
+    options:{ indexAxis:'y',
+      plugins:{ legend:{display:false},
+        tooltip:{ callbacks:{ label: ctx => `${fmt(ctx.parsed.x)} حجز` } } },
+      scales:{ x:{beginAtZero:true} }
+    }
+  });
+
+  // ─ Heatmap (table-based)
+  buildHeatmap(data.heatmap_service_month);
+
+  // ─ Leaderboards
+  buildNoShowTable('tbl-gov-noshow', data.no_show_by_governorate.slice(0,10),
+                   'governorate', 'المحافظة');
+  buildNoShowTable('tbl-svc-noshow', data.no_show_by_service.slice(0,10),
+                   'service', 'الخدمة');
+  buildNoShowTable('tbl-markaz-noshow',
+                   (data.no_show_by_markaz || []).slice(0, 20),
+                   'markaz', 'المركز');
+}
+
+function buildHeatmap(h){
+  if (!h || !h.matrix.length){ return; }
+  const max = Math.max(...h.matrix.flat(), 1);
+  const months = h.months;
+  const svcs   = h.services;
+  const root = document.getElementById('heatmap');
+  let html = '<table class="text-xs" style="border-spacing:4px;border-collapse:separate;table-layout:fixed">';
+  html += '<thead><tr><th class="text-right pr-2" style="min-width:220px;width:260px"></th>';
+  for (const m of months) html += `<th class="muted px-1 font-normal">${m.slice(2)}</th>`;
+  html += '</tr></thead><tbody>';
+  svcs.forEach((s, i) => {
+    html += `<tr><td class="pr-3 pl-2 whitespace-nowrap overflow-hidden text-ellipsis" style="max-width:260px;min-width:220px;direction:ltr;text-align:right" title="${s}">${s}</td>`;
+    h.matrix[i].forEach((v, j) => {
+      const t = v / max;
+      const bg = `rgba(34,211,238,${0.08 + t*0.75})`;
+      html += `<td class="heatcell text-center" title="${s} · ${months[j]} = ${v}"
+                   style="background:${bg};min-width:48px;width:48px;height:34px;border-radius:8px;color:${t>.55?'#0b1020':'#e7ecf5'};font-weight:600">
+                   ${v||''}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  root.innerHTML = html;
+}
+
+function buildNoShowTable(id, rows, key, header){
+  const el = document.getElementById(id);
+  if (!rows.length){ el.innerHTML = '<tr><td class="muted">لا توجد بيانات كافية</td></tr>'; return; }
+  let html = `<thead><tr><th>${header}</th><th>إجمالي</th><th>لم يحضروا</th><th>النسبة</th><th></th></tr></thead><tbody>`;
+  for (const r of rows){
+    html += `<tr>
+      <td>${r[key]}</td>
+      <td>${fmt(r.total)}</td>
+      <td>${fmt(r.no_show)}</td>
+      <td class="text-rose-300 font-semibold">${r.no_show_pct}%</td>
+      <td style="min-width:120px"><div class="bar"><span style="width:${Math.min(r.no_show_pct,100)}%"></span></div></td>
+    </tr>`;
+  }
+  el.innerHTML = html + '</tbody>';
+}
+
+main().catch(err => {
+  document.body.innerHTML =
+    `<div class="max-w-xl mx-auto mt-20 p-6 card text-center">
+       <h2 class="text-xl font-bold mb-2">تعذّر تحميل البيانات</h2>
+       <p class="muted">شغّل الملف عبر خادم محلي — افتح <code>report/</code> ثم نفّذ:<br>
+       <code>python -m http.server 8000</code> ثم افتح
+       <a class="underline" href="http://localhost:8000/index.html">http://localhost:8000/</a></p>
+       <pre class="text-xs muted mt-3">${err}</pre>
+     </div>`;
+});
+
+// ── Force Chart.js to redraw before print so labels fit paper size
+function resizeChartsForPrint() {
+  if (window.Chart && Chart.instances) {
+    Object.values(Chart.instances).forEach(c => { try { c.resize(); c.update('none'); } catch (e) {} });
+  }
+}
+window.addEventListener('beforeprint', resizeChartsForPrint);
+window.addEventListener('afterprint', resizeChartsForPrint);
+if (window.matchMedia) {
+  const mql = window.matchMedia('print');
+  mql.addEventListener ? mql.addEventListener('change', resizeChartsForPrint)
+                       : mql.addListener && mql.addListener(resizeChartsForPrint);
+}
+</script>
+</body>
+</html>
