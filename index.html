@@ -527,7 +527,7 @@ async function main(){
   if (unknownRow && feesTotal > 0) {
     const pct = Math.round(unknownRow[1] * 100 / feesTotal);
     document.getElementById('fees-warn').innerHTML =
-      `<span style="color:#fbbf24">⚠️ ${pct}% من الحجوزات (${fmt(unknownRow[1])}) بدون تسجيل نوع السداد — يحتاج متابعة مع الاستقبال.</span>`;
+      `<span class="muted">ℹ️ ${pct}% من الحجوزات (${fmt(unknownRow[1])}) بدون نوع سداد — معظمها حجوزات لم تحدث بعد (مواعيد قادمة، لم يحضر، أو ملغية)، فالسداد يُسجَّل عند حضور المريض فعلياً.</span>`;
   }
   new Chart(document.getElementById('chart-fees'), {
     type:'bar',
